@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Digital Portfolio</title>
+
+  <!-- Manrope Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Quill Editor -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-left">My Portfolio</div>
+    <div class="nav-right">
+      <button onclick="showSection('home')">Home</button>
+      <button onclick="showSection('philosophy')">Personal Philosophy</button>
+      <button onclick="showSection('work')">Work Experience</button>
+      <button onclick="showSection('volunteer')">Volunteering Experience</button>
+      <button onclick="showSection('leadership')">Student Leadership Experiences</button>
+      <button onclick="showSection('cca')">CCA</button>
+      <button onclick="showSection('academic')">Academic Certifications</button>
+      <button onclick="showSection('hobbies')">Hobbies</button>
+      <button onclick="showSection('contact')">Contact</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <h1>Welcome to My Digital Portfolio</h1>
+
+    <!-- Carousel -->
+    <div class="carousel">
+      <img id="carouselImage" alt="Carousel image">
+    </div>
+
+    <!-- Carousel Manager -->
+    <div class="card">
+      <h2>Manage Carousel</h2>
+      <input type="file" id="carouselUpload" accept="image/*">
+      <div id="carouselList"></div>
+      <button onclick="clearCarousel()">Clear All Images</button>
+    </div>
+
+    <!-- Navigation Cards -->
+    <div class="card-grid">
+      <div class="nav-card" onclick="showSection('philosophy')">Personal Philosophy</div>
+      <div class="nav-card" onclick="showSection('work')">Work Experience</div>
+      <div class="nav-card" onclick="showSection('volunteer')">Volunteering</div>
+      <div class="nav-card" onclick="showSection('leadership')">Student Leadership</div>
+      <div class="nav-card" onclick="showSection('cca')">CCA</div>
+      <div class="nav-card" onclick="showSection('academic')">Academic Certifications</div>
+      <div class="nav-card" onclick="showSection('hobbies')">Hobbies</div>
+      <div class="nav-card" onclick="showSection('contact')">Contact</div>
+    </div>
+
+    <!-- Global Backup -->
+    <div class="card">
+      <h2>Backups</h2>
+      <button onclick="exportAll()">Export EVERYTHING</button>
+      <input type="file" id="importAll" accept=".json">
+    </div>
+  </section>
+
+  <!-- BLOG SECTIONS -->
+  <section id="blogTemplate" class="page">
+    <h1 id="sectionTitle"></h1>
+
+    <input id="postTitle" placeholder="Post title">
+    <div id="editor"></div>
+
+    <button onclick="publishPost()">Publish</button>
+
+    <input id="searchBox" placeholder="Search posts...">
+
+    <div id="posts"></div>
+
+    <button onclick="exportSection()">Export Section JSON</button>
+    <input type="file" id="importSection" accept=".json">
+    <button onclick="clearSection()">Clear Posts in This Section</button>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page">
+    <h1>Contact Me</h1>
+
+    <div class="card contact-card">
+      <p>Email: deeznutz@gmail.com</p>
+      <p>LinkedIn: linkedin.com/in/deeznutz</p>
+      <p>GitHub: github.com/deeznutz</p>
+
+      <div class="button-row">
+  <a href="mailto:deeznutz@gmail.com" class="contact-btn">Email</a>
+  <a href="https://linkedin.com/in/deeznutz" target="_blank" class="contact-btn">LinkedIn</a>
+  <a href="https://github.com/deeznutz" target="_blank" class="contact-btn">GitHub</a>
+  <a href="resume.pdf" download class="contact-btn">Download Resume</a>
+</div>
+
+    </div>
+  </section>
+
+  <!-- Quill -->
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
